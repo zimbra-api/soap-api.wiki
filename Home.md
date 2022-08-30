@@ -7,7 +7,7 @@ Examples of common tasks
        $username = 'test';
        $domain = 'zimbra-1.zimbra';
        $password = 'testpass';
-       $adminApi = new \Zimbra\Admin\AdminApi('https://192.168.0.150:7071/service/admin/soap');   
+       $adminApi = new AdminApi('https://192.168.0.150:7071/service/admin/soap');   
        $adminApi->auth('admin', 'adminpass');
        $adminApi->createAccount($username . '@' . $domain, $password);
 ```
@@ -16,7 +16,7 @@ Examples of common tasks
 #### Create new domain   
 ```php
        $domain = 'zimbra-1.zimbra';
-       $adminApi = new \Zimbra\Admin\AdminApi('https://192.168.0.150:7071/service/admin/soap');   
+       $adminApi = new AdminApi('https://192.168.0.150:7071/service/admin/soap');   
        $adminApi->auth('admin', 'adminpass');
        $adminApi->createDomain($domain);
 ```
@@ -26,7 +26,7 @@ Examples of common tasks
        $accountID = See down;
        $domain = 'zimbra-1.zimbra';
        $alias = 'test2';
-       $adminApi = new \Zimbra\Admin\AdminApi( 'https://192.168.0.150:7071/service/admin/soap');   
+       $adminApi = new AdminApi( 'https://192.168.0.150:7071/service/admin/soap');   
        $adminApi->auth('admin', 'adminpass');   
        $adminApi->addAccountAlias($accountID, $alias . '@' . $domain);
 ```
@@ -35,9 +35,9 @@ Examples of common tasks
 #### Get account ID by name
 ```php
        $name = 'test';
-       $adminApi = new \Zimbra\Admin\AdminApi('https://192.168.0.150:7071/service/admin/soap');   
+       $adminApi = new AdminApi('https://192.168.0.150:7071/service/admin/soap');   
        $adminApi->auth('admin', 'adminpass'); 
-       $account = new \Zimbra\Common\Struct\AccountSelector(\Zimbra\Common\Enum\AccountBy::NAME(), $name);
+       $account = new AccountSelector(AccountBy::NAME(), $name);
        $response = $adminApi->getAccount($account);
        $accountID = $response->getAccount()->getId();
 ```
